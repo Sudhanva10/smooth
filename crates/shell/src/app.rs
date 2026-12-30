@@ -1737,7 +1737,7 @@ impl App {
                 while st.traffic.len() > 60 {
                     st.traffic.pop_front();
                 }
-                st.traffic_history.record(&s.adapter_key, st.day, s.down_bytes, s.up_bytes);
+st.traffic_history.record(&s.adapter_key, st.today(), s.down_bytes, s.up_bytes);
                 let save_traffic = self.traffic_saved_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(60));
                 if save_traffic {
                     self.traffic_saved_at = Some(Instant::now());
