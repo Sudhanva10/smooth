@@ -135,7 +135,7 @@ pub fn draw(ui: &mut Ui, w: &What) {
             ui.right(&speed(bar, peak as f64), rect(r.x, r.y + 4.0, r.w - 10.0, 14.0), 10.5, 400, c.faint);
             ui.text(tr("Last 7 days"), a.cut_top(18.0), 11.5, 600, c.dim);
             a.cut_top(6.0);
-            let history = st.traffic_history.week(&bar.adapter, st.day);
+let history = st.traffic_history.week(&bar.adapter, st.today());
             let max = history.iter().flat_map(|day| [day.down, day.up]).max().unwrap_or(1).max(1) as f64;
             let graph = a.cut_top(78.0);
             let base = graph.bottom() - 15.0;
